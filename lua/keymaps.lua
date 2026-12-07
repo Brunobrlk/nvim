@@ -470,7 +470,7 @@ function M.setup_lsp_keymaps(buf, client)
     lmap("n", "<leader>lt", telescope.lsp_type_definitions, "Type Definition")
     lmap("n", "<leader>ll", vim.diagnostic.open_float, "Line Diagnostics")
 
-    if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
+    if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, buf) then
         lmap("n", "<leader>lh", function()
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = buf }))
         end, "Toggle Inlay Hints")
