@@ -4,7 +4,7 @@ if not ok then
     return {}
 end
 
-local ghost_completion_provider = "supermaven" -- supermaven | copilot | windsurf
+local ghost_completion_provider = "copilot" -- supermaven | copilot | windsurf
 local agent_chat_provider = "codecompanion" -- codecompanion | avante | parrot
 
 return {
