@@ -50,6 +50,7 @@ return {
             { "<leader>n", group = "Noice", mode = { "n", "v" } },
             { "<leader>p", group = "Persistence" },
             { "<leader>r", group = "Run" },
+            { "<leader>R", group = "Refactor", mode = { "n", "x" } },
             { "<leader>S", group = "Sudo" },
             { "<leader>t", group = "Telescope" },
             { "<leader>y", group = "Trouble" },

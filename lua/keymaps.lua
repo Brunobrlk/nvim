@@ -386,6 +386,29 @@ local languages_registry = { -- Trigger keymaps per filetype
 }
 
 -- ======================
+-- [R]Refactor
+-- ======================
+map({ "n", "x" }, "<leader>Rr", function()
+    local mode = vim.fn.mode()
+    local search
+
+    if mode == "n" then
+        search = vim.fn.expand("<cword>")
+    else
+        local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = mode })
+        search = table.concat(lines, "\n")
+    end
+
+    require("grug-far").open({
+        visualSelectionUsage = "ignore",
+        prefills = {
+            search = search,
+            flags = search:find("\n") and "--fixed-strings --multiline" or "--fixed-strings",
+        },
+    })
+end, opts("Replace in project"))
+
+-- ======================
 -- [S]udo
 -- ======================
 nmap("<leader>Sw", "<cmd>SudaWrite<CR>", "Save with Sudo")

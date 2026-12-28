@@ -37,6 +37,7 @@ require("lazy").setup({
     require("plugins.overseer"),
     require("plugins.platformio"),
     require("plugins.pyvenv"),
+    require("plugins.grug"),
     require("plugins.sessions"),
     require("plugins.telescope"),
     require("plugins.toggleterm"),
